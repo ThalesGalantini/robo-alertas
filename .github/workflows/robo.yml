@@ -1,0 +1,34 @@
+name: Robo de alertas
+
+on:
+  schedule:
+    - cron: "*/10 10-23 * * *"   # 07:00 às 20:59 (Brasília)
+    - cron: "*/10 0-2 * * *"     # 21:00 às 23:59 (Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robo
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rodar robo
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 robo.py
+
+      - name: Salvar estado
+        run: |
+          git config user.name "robo"
+          git config user.email "robo@users.noreply.github.com"
+          git add dados.json
+          git diff --cached --quiet || (git commit -m "estado" && git push)
