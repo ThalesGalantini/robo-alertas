@@ -28,7 +28,7 @@ REGRAS = {
     "esc_minuto": 55,
     "esc_ritmo": 0.6,            # alerta se escanteios < 60% do ritmo esperado
     "max_alvos": 20,             # jogos vigiados por dia
-    "paginas_odds": 10,          # cada página = 10 jogos analisados
+    "paginas_odds": 3,          # cada página = 10 jogos analisados
     "intervalo_min_seg": 540,    # o GitHub roda a cada 10 min
 }
 # ============================================================
